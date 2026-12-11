@@ -5,7 +5,7 @@
 
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0D1117,55:102A43,100:00F7FF&height=210&section=header&text=4LPH7&fontSize=64&fontColor=FFFFFF&animation=fadeIn&fontAlignY=40&desc=CYBERSECURITY%20%E2%80%A2%20AI%20%E2%80%A2%20DATA%20%20ENGINEERING&descAlignY=62&descSize=16" width="100%" />
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0D1117,55:102A43,100:00F7FF&height=210&section=header&text=4LPH7&fontSize=64&fontColor=FFFFFF&animation=fadeIn&fontAlignY=40&desc=PYTHON%20%E2%80%A2%20AI%20ENGINEERING%20%E2%80%A2%20MCP&descAlignY=62&descSize=16" width="100%" />
 
 <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&size=20&duration=3200&pause=1200&color=00F7FF&center=true&vCenter=true&width=760&lines=Engineering+systems+that+solve+real+problems.;Building+secure%2C+intelligent+and+useful+software.;Turning+ideas+into+deployable+systems." alt="Typing introduction" />
 
@@ -95,13 +95,13 @@ Full-stack applications, APIs, Docker, Linux, databases and self-hosted infrastr
 <td width="50%" align="center">
 💻 Languages & Scripting
  
-![Python](https://img.shields.io/badge/-Python-3776AB?style=flat-square&logo=python&logoColor=white) ![C](https://img.shields.io/badge/-C-A8B9CC?style=flat-square&logo=c&logoColor=black) ![C++](https://img.shields.io/badge/-C%2B%2B-00599C?style=flat-square&logo=cplusplus&logoColor=white) ![Java](https://img.shields.io/badge/-Java-ED8B00?style=flat-square&logo=openjdk&logoColor=white) ![JavaScript](https://img.shields.io/badge/-JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black) ![TypeScript](https://img.shields.io/badge/-TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white) ![Bash](https://img.shields.io/badge/-Bash-4EAA25?style=flat-square&logo=gnubash&logoColor=white) ![Kotlin](https://img.shields.io/badge/-Kotlin-7F52FF?style=flat-square&logo=kotlin&logoColor=white) ![Dart](https://img.shields.io/badge/-Dart-0175C2?style=flat-square&logo=dart&logoColor=white)
+![Python](https://img.shields.io/badge/-Python-3776AB?style=flat-square&logo=python&logoColor=white) ![C](https://img.shields.io/badge/-C-A8B9CC?style=flat-square&logo=c&logoColor=black) ![C++](https://img.shields.io/badge/-C%2B%2B-00599C?style=flat-square&logo=cplusplus&logoColor=white) ![Java](https://img.shields.io/badge/-Java-ED8B00?style=flat-square&logo=openjdk&logoColor=white) ![JavaScript](https://img.shields.io/badge/-JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black) ![TypeScript](https://img.shields.io/badge/-TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white) ![Bash](https://img.shields.io/badge/-Bash-4EAA25?style=flat-square&logo=gnubash&logoColor=white)
  
 </td>
 <td width="50%" align="center">
 🧠 AI, Data & Analytics
  
-![PyTorch](https://img.shields.io/badge/-PyTorch-EE4C2C?style=flat-square&logo=pytorch&logoColor=white) ![TensorFlow](https://img.shields.io/badge/-TensorFlow-FF6F00?style=flat-square&logo=tensorflow&logoColor=white) ![scikit-learn](https://img.shields.io/badge/-scikit--learn-F7931E?style=flat-square&logo=scikitlearn&logoColor=white) ![OpenCV](https://img.shields.io/badge/-OpenCV-5C3EE8?style=flat-square&logo=opencv&logoColor=white) ![R](https://img.shields.io/badge/-R-276DC3?style=flat-square&logo=r&logoColor=white) ![Jupyter](https://img.shields.io/badge/-Jupyter-F37626?style=flat-square&logo=jupyter&logoColor=white) ![Pandas](https://img.shields.io/badge/-Pandas-E70488?style=flat-square&logo=pandas&logoColor=white) ![NumPy](https://img.shields.io/badge/-NumPy-4DABCF?style=flat-square&logo=numpy&logoColor=white)
+![PyTorch](https://img.shields.io/badge/-PyTorch-EE4C2C?style=flat-square&logo=pytorch&logoColor=white) ![scikit-learn](https://img.shields.io/badge/-scikit--learn-F7931E?style=flat-square&logo=scikitlearn&logoColor=white) ![OpenCV](https://img.shields.io/badge/-OpenCV-5C3EE8?style=flat-square&logo=opencv&logoColor=white) ![Jupyter](https://img.shields.io/badge/-Jupyter-F37626?style=flat-square&logo=jupyter&logoColor=white) ![Pandas](https://img.shields.io/badge/-Pandas-E70488?style=flat-square&logo=pandas&logoColor=white) ![NumPy](https://img.shields.io/badge/-NumPy-4DABCF?style=flat-square&logo=numpy&logoColor=white)
  
 </td>
 </tr>
@@ -115,7 +115,7 @@ Full-stack applications, APIs, Docker, Linux, databases and self-hosted infrastr
 <td align="center">
 🔐 Security & Systems
  
-![Linux](https://img.shields.io/badge/-Linux-FCC624?style=flat-square&logo=linux&logoColor=black) ![Docker](https://img.shields.io/badge/-Docker-2496ED?style=flat-square&logo=docker&logoColor=white) ![Nginx](https://img.shields.io/badge/-Nginx-009639?style=flat-square&logo=nginx&logoColor=white) ![Git](https://img.shields.io/badge/-Git-F05032?style=flat-square&logo=git&logoColor=white) ![GitHub](https://img.shields.io/badge/-GitHub-30363D?style=flat-square&logo=github&logoColor=white) ![GitLab](https://img.shields.io/badge/-GitLab-FC6D26?style=flat-square&logo=gitlab&logoColor=white) ![GitHub Actions](https://img.shields.io/badge/-GitHub_Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white) ![Kubernetes](https://img.shields.io/badge/-Kubernetes-326CE5?style=flat-square&logo=kubernetes&logoColor=white) ![Apache](https://img.shields.io/badge/-Apache-D22128?style=flat-square&logo=apache&logoColor=white) ![Vim](https://img.shields.io/badge/-Vim-019733?style=flat-square&logo=vim&logoColor=white)
+![Linux](https://img.shields.io/badge/-Linux-FCC624?style=flat-square&logo=linux&logoColor=black) ![Docker](https://img.shields.io/badge/-Docker-2496ED?style=flat-square&logo=docker&logoColor=white) ![Nginx](https://img.shields.io/badge/-Nginx-009639?style=flat-square&logo=nginx&logoColor=white) ![Git](https://img.shields.io/badge/-Git-F05032?style=flat-square&logo=git&logoColor=white) ![GitHub](https://img.shields.io/badge/-GitHub-30363D?style=flat-square&logo=github&logoColor=white) ![GitLab](https://img.shields.io/badge/-GitLab-FC6D26?style=flat-square&logo=gitlab&logoColor=white) ![GitHub Actions](https://img.shields.io/badge/-GitHub_Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white) ![Apache](https://img.shields.io/badge/-Apache-D22128?style=flat-square&logo=apache&logoColor=white) ![Vim](https://img.shields.io/badge/-Vim-019733?style=flat-square&logo=vim&logoColor=white)
  
 </td>
 </tr>
@@ -135,6 +135,21 @@ Full-stack applications, APIs, Docker, Linux, databases and self-hosted infrastr
 
 <table>
 <tr>
+<td colspan="2" valign="top">
+
+### 🐝 Hive_Mind
+
+<a href="https://github.com/4LPH7/Hive_Mind"><img src="https://img.shields.io/badge/VIEW_PROJECT-00F7FF?style=for-the-badge&logo=github&logoColor=black" alt="View Hive_Mind"></a>
+
+A shared memory MCP server for AI coding agents. Claude Code, Codex and Antigravity share one memory over an Obsidian vault and code graphs, so one agent's dead ends warn the others. Warnings fade over time, and a lesson spreads only after two separate sessions back it with evidence.
+
+**Stack**
+
+`Rust` `Python` `MCP` `SQLite FTS5` `Obsidian`
+
+</td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 
 ### 🌾 FPOLink TN
@@ -147,14 +162,14 @@ Features include agricultural intelligence, price forecasting, multilingual dash
 
 **Stack**
 
-`FastAPI` `PostgreSQL` `SQLAlchemy` `Next.js` `Docker` `XGBoost`
+`FastAPI` `PostgreSQL` `SQLAlchemy` `Next.js` `Docker` `LightGBM`
 
 </td>
 <td width="50%" valign="top">
 
 ### 📈 PortfolioIQ
 
-<a href="https://github.com/4LPH7"><img src="https://img.shields.io/badge/VIEW_PROJECT-7C3AED?style=for-the-badge&logo=github&logoColor=white" alt="View PortfolioIQ"></a>
+<a href="https://github.com/4LPH7/PortfolioIQ"><img src="https://img.shields.io/badge/VIEW_PROJECT-7C3AED?style=for-the-badge&logo=github&logoColor=white" alt="View PortfolioIQ"></a>
 
 A Python-based portfolio analytics platform built around market data and portfolio analysis, with a roadmap toward automated portfolio management.
 
