@@ -127,8 +127,8 @@ def header():
                    f'style="animation-duration:{RNG.uniform(1.4, 4.2):.2f}s;animation-delay:-{RNG.uniform(0, 4):.2f}s"/>')
 
     # the mark
-    mw, mh, ms = 30, 30, 6
-    mx, my = 82, 50
+    mw, mh, ms = 34, 34, 6
+    mx, my = 64, 38
     cells, _ = logo_mask(mw, mh)
     cells = sorted(cells)
     mark = path(cells, ms)
@@ -194,11 +194,11 @@ RAMP = "+*x#%@"
 
 
 def hive():
-    W, H = 900, 430
-    cols, rows = 42, 22
+    W, H = 900, 440
+    cols, rows = 38, 20
     fs, lh = 15, 17
     cw = fs * 0.6
-    ox, oy = 26, 72
+    ox, oy = 30, 76
     cells, depth = logo_mask(cols, rows, threshold=90)
     frames = 18
     T = 3.6
@@ -231,8 +231,6 @@ def hive():
                     r[i] = ":"
                 elif (i - 1, j) in cells:
                     b[i] = ":"
-                elif (i, j - 1) in cells:
-                    y[i] = "."
             red.append("".join(r).rstrip()); blue.append("".join(b).rstrip()); yel.append("".join(y).rstrip())
         return red, blue, yel
 
@@ -276,13 +274,12 @@ def hive():
     red, blue, yel = fringe()
     out.append(block(red, ox, oy, RED))
     out.append(block(blue, ox, oy, BLUE))
-    out.append(block(yel, ox, oy, YELLOW, 'opacity=".7"'))
     for k in range(frames):
         out.append(block(frame(k), ox, oy, WHITE,
                          f'class="f f{k}" style="animation-delay:{k * T / frames - T:.3f}s"'))
 
     # log on the right
-    lx, ly, step = 418, 112, 54
+    lx, ly, step = 420, 118, 54
     out.append(f'<text x="{lx}" y="{ly - 32}" fill="#7a7a84">$ hive watch</text>')
     glyphs = "!<>-_/[]{}=+*^?#01"
     for n, (who, col, msg, res) in enumerate(log):
