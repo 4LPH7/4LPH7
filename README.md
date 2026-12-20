@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./art/header.svg" width="100%" alt="4LPH7: pixel art of a hollow triangle mark beside the name 4LPH7" />
+  <img src="./art/header.svg" width="100%" alt="4LPH7: pixel art of the 4LPH7 lightning mark beside the name" />
 </p>
 
 Python and AI engineer. I build things that remember: a shared memory for coding agents, price forecasting for farmer co-ops in Tamil Nadu, and a handful of security tools along the way.

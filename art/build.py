@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Builds the animated art for the 4LPH7 profile README.
 
-No dependencies. Run:  python3 art/build.py
+Needs Pillow (pip install pillow) to read art/logo.png.
+Run:  python3 art/build.py
 Writes art/header.svg, art/hive.svg and art/footer.svg.
 Everything is drawn from code, so tweak the numbers below and rebuild.
 """
@@ -22,40 +23,24 @@ MONO = "ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace"
 
 
 # ---------------------------------------------------------------- shapes
-def alpha_mark(w, h, thick=0.16, notch_w=0.15, notch_h=0.30):
-    """The 4LPH7 mark: a hollow triangle with a notch cut up from the base.
-    Returns a set of (x, y) cells on a w x h grid, plus a depth map
-    (0 = outer edge of the stroke, 1 = middle of the stroke)."""
-    A, B, C = (0.5, 0.0), (0.0, 1.0), (1.0, 1.0)
-    # edges as normalised line equations, aspect corrected so the stroke
-    # looks the same thickness on every side
-    asp = h / w
+def logo_mask(w, h=None, threshold=110):
+    """Samples art/logo.png (white mark on black) onto a w x h grid.
+    Returns the set of lit cells and a coverage map from 0 to 1."""
+    from PIL import Image
 
-    def line(p, q):
-        (x1, y1), (x2, y2) = p, q
-        y1, y2 = y1 * asp, y2 * asp
-        a, b = y2 - y1, x1 - x2
-        n = math.hypot(a, b)
-        return a / n, b / n, -(a * x1 + b * y1) / n
-
-    edges = [line(A, B), line(B, C), line(C, A)]
-    cells, depth = set(), {}
+    im = Image.open(OUT / "logo.png").convert("L")
+    im = im.crop(im.point(lambda v: 255 if v > 128 else 0).getbbox())
+    if h is None:
+        h = round(w * im.size[1] / im.size[0])
+    small = im.resize((w, h), Image.BOX)
+    cells, cover = set(), {}
     for j in range(h):
         for i in range(w):
-            x, y = (i + 0.5) / w, (j + 0.5) / h
-            ds = [-(a * x + b * y * asp + c) for a, b, c in edges]
-            # inside if all distances have the same sign
-            if not (all(d >= 0 for d in ds) or all(d <= 0 for d in ds)):
-                continue
-            d = min(abs(v) for v in ds)
-            if d > thick:
-                continue
-            # notch: inverted V rising from the middle of the base
-            if y > 1 - notch_h * (1 - abs(x - 0.5) / notch_w) and abs(x - 0.5) < notch_w:
-                continue
-            cells.add((i, j))
-            depth[(i, j)] = 1 - abs(d / thick - 0.5) * 2
-    return cells, depth
+            v = small.getpixel((i, j))
+            if v > threshold:
+                cells.add((i, j))
+                cover[(i, j)] = v / 255
+    return cells, cover
 
 
 GLYPHS = {
@@ -72,7 +57,7 @@ TINY = {  # 3x5 font for the small lines
     "E": ["###", "#..", "##.", "#..", "###"], "G": ["###", "#..", "#.#", "#.#", "###"],
     "H": ["#.#", "#.#", "###", "#.#", "#.#"], "I": ["###", ".#.", ".#.", ".#.", "###"],
     "K": ["#.#", "#.#", "##.", "#.#", "#.#"], "L": ["#..", "#..", "#..", "#..", "###"],
-    "M": ["#.#", "###", "###", "#.#", "#.#"], "N": ["##.", "#.#", "#.#", "#.#", "#.#"],
+    "M": ["#...#", "##.##", "#.#.#", "#...#", "#...#"], "N": ["##.", "#.#", "#.#", "#.#", "#.#"],
     "O": ["###", "#.#", "#.#", "#.#", "###"], "P": ["###", "#.#", "###", "#..", "#.."],
     "R": ["##.", "#.#", "##.", "#.#", "#.#"], "S": ["###", "#..", "###", "..#", "###"],
     "T": ["###", ".#.", ".#.", ".#.", ".#."], "U": ["#.#", "#.#", "#.#", "#.#", "###"],
@@ -123,8 +108,8 @@ def header():
     @keyframes pulse{{0%,62%{{opacity:0}}66%{{opacity:.55}}80%,100%{{opacity:0}}}}
     @media (prefers-reduced-motion:reduce){{*{{animation:none!important;opacity:1!important}}.pulse{{opacity:0!important}}}}
     """
-    out.append(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-labelledby="t">')
-    out.append('<title id="t">4LPH7: pixel art of a hollow triangle mark beside the name 4LPH7, with red, yellow and blue pixels flying in and merging into white</title>')
+    out.append(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-labelledby="t" shape-rendering="crispEdges">')
+    out.append('<title id="t">4LPH7: pixel art of the 4LPH7 lightning mark beside the name 4LPH7, with red, yellow and blue pixels flying in and merging into white</title>')
     out.append(f"<style>{css}</style>")
     out.append(f'<defs><pattern id="g" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="1" height="1" fill="#fff" opacity=".07"/></pattern>'
                f'<clipPath id="c"><rect width="{W}" height="{H}" rx="14"/></clipPath></defs>')
@@ -142,9 +127,9 @@ def header():
                    f'style="animation-duration:{RNG.uniform(1.4, 4.2):.2f}s;animation-delay:-{RNG.uniform(0, 4):.2f}s"/>')
 
     # the mark
-    mw, mh, ms = 31, 27, 7
-    mx, my = 62, 44
-    cells, _ = alpha_mark(mw, mh, thick=0.12, notch_w=0.13, notch_h=0.24)
+    mw, mh, ms = 30, 30, 6
+    mx, my = 82, 50
+    cells, _ = logo_mask(mw, mh)
     cells = sorted(cells)
     mark = path(cells, ms)
     out.append(f'<g class="fade" style="animation-delay:.2s">')
@@ -163,7 +148,7 @@ def header():
     out.append("</g></g>")
 
     # three agents fly in and merge into the mark
-    cx, cy = mx + mw * ms / 2, my + mh * ms * 0.62
+    cx, cy = mx + mw * ms / 2, my + mh * ms / 2
     paths = [
         (RED, f"M{cx - 250} {cy - 140} C {cx - 150} {cy + 120}, {cx - 40} {cy - 120}, {cx} {cy}"),
         (YELLOW, f"M{cx + 40} {H + 20} C {cx + 230} {cy + 40}, {cx - 90} {cy + 120}, {cx} {cy}"),
@@ -189,12 +174,13 @@ def header():
     for n, (i, j) in enumerate(order):
         out.append(f'<rect class="px" x="{wx + i * ws}" y="{wy + j * ws}" width="{ws}" height="{ws}" fill="{WHITE}" '
                    f'style="animation-delay:{.3 + n * 1.1 / len(order):.2f}s"/>')
+    out.append(f'<path class="fade" style="animation-delay:1.45s" d="{wpath}" fill="{WHITE}"/>')
     cur_x = wx + (wcols + 1) * ws
     out.append(f'<rect class="cur" x="{cur_x}" y="{wy + 6 * ws}" width="{ws * 2}" height="{ws * 3}" fill="{WHITE}"/>')
 
     # small line underneath
     ts = 4
-    tcells, tcols = text_cells("PYTHON & AI ENGINEER", TINY)
+    tcells, tcols = text_cells("PYTHON AND AI ENGINEER", TINY)
     out.append(f'<path class="fade" style="animation-delay:1.9s" d="{path(tcells, ts, wx, 192)}" fill="#9a9aa2"/>')
     t2, _ = text_cells("AGENTS / MCP / ML", TINY)
     out.append(f'<path class="fade" style="animation-delay:2.2s" d="{path(t2, ts, wx, 222)}" fill="#5c5c66"/>')
@@ -204,16 +190,16 @@ def header():
 
 
 # ---------------------------------------------------------------- hive (ascii)
-RAMP = " .:-=+*#%@"
+RAMP = "+*x#%@"
 
 
 def hive():
-    W, H = 900, 380
-    cols, rows = 38, 19
-    fs, lh = 13, 16
+    W, H = 900, 430
+    cols, rows = 42, 22
+    fs, lh = 15, 17
     cw = fs * 0.6
-    ox, oy = 34, 62
-    cells, depth = alpha_mark(cols, rows, thick=0.15, notch_w=0.13, notch_h=0.26)
+    ox, oy = 26, 72
+    cells, depth = logo_mask(cols, rows, threshold=90)
     frames = 18
     T = 3.6
 
@@ -227,11 +213,28 @@ def hive():
                     row.append(" ")
                     continue
                 u = (i / cols + j / rows) / 2
-                glow = math.exp(-((u - pos) / 0.12) ** 2)
-                v = 0.35 + 0.35 * depth[(i, j)] + 0.45 * glow
-                row.append(RAMP[max(2, min(len(RAMP) - 1, int(v * (len(RAMP) - 1))))])
+                glow = math.exp(-((u - pos) / 0.1) ** 2)
+                v = 0.1 + 0.5 * depth[(i, j)] + 0.6 * glow
+                row.append(RAMP[max(0, min(len(RAMP) - 1, int(v * len(RAMP))))])
             lines.append("".join(row).rstrip())
         return lines
+
+    # static fringe around the stroke, like the colour split on the avatar
+    def fringe():
+        red, blue, yel = [], [], []
+        for j in range(rows):
+            r, b, y = [" "] * cols, [" "] * cols, [" "] * cols
+            for i in range(cols):
+                if (i, j) in cells:
+                    continue
+                if (i + 1, j) in cells:
+                    r[i] = ":"
+                elif (i - 1, j) in cells:
+                    b[i] = ":"
+                elif (i, j - 1) in cells:
+                    y[i] = "."
+            red.append("".join(r).rstrip()); blue.append("".join(b).rstrip()); yel.append("".join(y).rstrip())
+        return red, blue, yel
 
     def block(lines, x, y, fill, extra=""):
         t = [f'<text x="{x}" y="{y}" fill="{fill}" {extra}>']
@@ -241,54 +244,55 @@ def hive():
         return "".join(t)
 
     log = [
-        ("claude", RED, "hit a dead end in auth/session.rs", "warning saved"),
-        ("hive", WHITE, "warning fades unless someone backs it up", ""),
-        ("codex", YELLOW, "opened auth/session.rs", "warned, took another path"),
-        ("antigravity", BLUE, "same fix worked on this side too", "backed twice"),
-        ("hive", WHITE, "lesson promoted", "all three agents know it now"),
+        ("claude", RED, "dead end in auth/session.rs", "warning saved for everyone"),
+        ("hive", WHITE, "warning fades unless backed up", ""),
+        ("codex", YELLOW, "opened auth/session.rs", "warned, went around it"),
+        ("antigravity", BLUE, "same fix worked here too", "backed twice"),
+        ("hive", WHITE, "lesson promoted", "all three know it now"),
     ]
-    LT = 15  # seconds per loop of the log
+    LT = 16  # seconds per loop of the log
+    END = 92  # % of the loop where every line clears together
+    kf = []
+    for n in range(len(log)):
+        s = (1.0 + n * 2.1) / LT * 100
+        kf.append(f"@keyframes l{n}{{0%,{s:.2f}%{{opacity:0}}{s + .01:.2f}%,{END}%{{opacity:1}}{END + .01}%,100%{{opacity:0}}}}"
+                  f"@keyframes q{n}{{0%,{s - 2.5:.2f}%{{opacity:0}}{s - 2.49:.2f}%,{s:.2f}%{{opacity:1}}{s + .01:.2f}%,100%{{opacity:0}}}}")
     css = f"""
     text{{font-family:{MONO};font-size:{fs}px;white-space:pre}}
     .f{{opacity:0;animation:f {T}s steps(1) infinite}}
     @keyframes f{{0%{{opacity:1}}{100 / frames:.3f}%{{opacity:0}}100%{{opacity:0}}}}
-    .ln{{opacity:0;animation:ln {LT}s steps(1) infinite}}
-    @keyframes ln{{0%{{opacity:1}}86%{{opacity:1}}87%,100%{{opacity:0}}}}
-    .sc{{opacity:0;animation:sc {LT}s steps(1) infinite}}
-    @keyframes sc{{0%{{opacity:1}}1.5%{{opacity:0}}100%{{opacity:0}}}}
+    {''.join(kf)}
     .cur{{animation:blink 1s steps(1) infinite}}
     @keyframes blink{{50%{{opacity:0}}}}
-    @media (prefers-reduced-motion:reduce){{.f,.ln,.sc{{animation:none}}.f0,.ln{{opacity:1}}}}
+    @media (prefers-reduced-motion:reduce){{text,rect{{animation:none!important}}.f0,.ln{{opacity:1!important}}.sc{{opacity:0!important}}}}
     """
     out = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-labelledby="t">',
-           '<title id="t">ASCII art of the 4LPH7 mark with a light sweeping across it, next to a log of three coding agents sharing one memory through Hive_Mind</title>',
+           '<title id="t">ASCII art of the 4LPH7 lightning mark with a light sweeping across it, next to a log of three coding agents sharing one memory through Hive_Mind</title>',
            f"<style>{css}</style>",
            f'<defs><clipPath id="c"><rect width="{W}" height="{H}" rx="14"/></clipPath></defs>',
            f'<g clip-path="url(#c)"><rect width="{W}" height="{H}" fill="{BG}"/>',
-           f'<rect x="0" y="0" width="{W}" height="36" fill="#121216"/><rect x="0" y="36" width="{W}" height="1" fill="{DIM}"/>',
-           f'<text x="22" y="23" fill="#6e6e78">~/hive_mind</text><text x="{W - 22}" y="23" fill="#6e6e78" text-anchor="end">three agents · one memory</text>']
-    base = frame(frames // 2)
-    out.append(block(base, ox - 2, oy, RED, 'opacity=".55"'))
-    out.append(block(base, ox + 2, oy + 1, BLUE, 'opacity=".55"'))
+           f'<rect x="0" y="0" width="{W}" height="40" fill="#121216"/><rect x="0" y="40" width="{W}" height="1" fill="{DIM}"/>',
+           f'<text x="24" y="26" fill="#7a7a84">~/hive_mind</text><text x="{W - 24}" y="26" fill="#7a7a84" text-anchor="end">three agents, one memory</text>']
+    red, blue, yel = fringe()
+    out.append(block(red, ox, oy, RED))
+    out.append(block(blue, ox, oy, BLUE))
+    out.append(block(yel, ox, oy, YELLOW, 'opacity=".7"'))
     for k in range(frames):
         out.append(block(frame(k), ox, oy, WHITE,
                          f'class="f f{k}" style="animation-delay:{k * T / frames - T:.3f}s"'))
 
     # log on the right
-    lx, ly, step = 350, 84, 44
-    out.append(f'<text x="{lx}" y="{ly - 24}" fill="#6e6e78">$ hive watch</text>')
-    glyphs = "!<>-_\\/[]{}=+*^?#01"
+    lx, ly, step = 418, 112, 54
+    out.append(f'<text x="{lx}" y="{ly - 32}" fill="#7a7a84">$ hive watch</text>')
+    glyphs = "!<>-_/[]{}=+*^?#01"
     for n, (who, col, msg, res) in enumerate(log):
         y = ly + n * step
-        start = 0.8 + n * 2.0
-        d = f"animation-delay:{start - LT:.2f}s"
-        line = (f'<tspan fill="{col}">{who:<12}</tspan><tspan fill="#c9c9cf">{esc(msg)}</tspan>')
-        sub = f'<tspan x="{lx}" dy="18" fill="#6e6e78">{"" if not res else "  -> " + esc(res)}</tspan>'
-        # one frame of scrambled text before the line settles
-        scr = "".join(RNG.choice(glyphs) for _ in range(len(who) + 1 + len(msg)))
-        out.append(f'<text class="sc" x="{lx}" y="{y}" fill="#55555f" style="{d}">{esc(scr)}</text>')
-        out.append(f'<text class="ln" x="{lx}" y="{y}" style="animation-delay:{start + .2 - LT:.2f}s">{line}{sub}</text>')
-    out.append(f'<rect class="cur" x="{lx}" y="{ly + len(log) * step - 14}" width="8" height="15" fill="{WHITE}"/>')
+        line = f'<tspan fill="{col}">{who:<12}</tspan><tspan fill="#d6d6dc">{esc(msg)}</tspan>'
+        sub = f'<tspan x="{lx}" dy="20" fill="#7a7a84">{"" if not res else " " * 12 + "-> " + esc(res)}</tspan>'
+        scr = "".join(RNG.choice(glyphs) for _ in range(12 + len(msg)))
+        out.append(f'<text class="sc" x="{lx}" y="{y}" fill="#5a5a64" style="opacity:0;animation:q{n} {LT}s steps(1) infinite">{esc(scr)}</text>')
+        out.append(f'<text class="ln" x="{lx}" y="{y}" style="opacity:0;animation:l{n} {LT}s steps(1) infinite">{line}{sub}</text>')
+    out.append(f'<rect class="cur" x="{lx}" y="{ly + len(log) * step - 16}" width="9" height="17" fill="{WHITE}"/>')
     out.append("</g></svg>")
     return "\n".join(out)
 
@@ -316,8 +320,8 @@ def footer():
            f'<defs><clipPath id="c"><rect width="{W}" height="{H}" rx="12"/></clipPath></defs>',
            f'<g clip-path="url(#c)"><rect width="{W}" height="{H}" fill="{BG}"/>']
     # small mark on the left
-    cells, _ = alpha_mark(13, 11, thick=0.2)
-    m = path(sorted(cells), 4, 34, 26)
+    cells, _ = logo_mask(14, 14, threshold=100)
+    m = path(sorted(cells), 4, 34, 20)
     out.append(f'<path d="{m}" fill="{RED}" transform="translate(-2 1)" opacity=".9"/><path d="{m}" fill="{BLUE}" transform="translate(2 -1)" opacity=".9"/><path d="{m}" fill="{WHITE}"/>')
     for k, wd in enumerate(words):
         cells, wcols = text_cells(wd, TINY)
