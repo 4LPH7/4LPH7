@@ -5,7 +5,9 @@
 
 <div align="center">
 
-<img src="./art/hero.svg" width="100%" alt="4LPH7: the 4/7 logo drawn line by line in a storm, lit by lightning beside a galaxy of my projects" />
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0D1117,55:102A43,100:00F7FF&height=210&section=header&text=4LPH7&fontSize=64&fontColor=FFFFFF&animation=fadeIn&fontAlignY=40&desc=PYTHON%20%E2%80%A2%20AI%20ENGINEERING%20%E2%80%A2%20MCP&descAlignY=62&descSize=16" width="100%" />
+
+<img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&size=20&duration=3200&pause=1200&color=00F7FF&center=true&vCenter=true&width=760&lines=Engineering+systems+that+solve+real+problems.;Building+secure%2C+intelligent+and+useful+software.;Turning+ideas+into+deployable+systems." alt="Typing introduction" />
 
 <br>
 
