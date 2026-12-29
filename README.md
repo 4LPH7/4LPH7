@@ -226,7 +226,7 @@ A GUI-based encryption and decryption application built around a custom cryptogr
 
 <div align="center">
 <a href="https://github.com/4LPH7">
-  <img height="165" src="./profile/streak.svg?v=053cabfb505bb94461e71c8d0c2f7dea10a78a90cdc415cc75bc36dd32eb2d8a" alt="4LPH7 contribution streak" />
+  <img height="165" src="./profile/streak.svg?v=f07d72dcba3174dd13cac20e4e5a40399862f632a6401681e5b9989c7c9d25bd" alt="4LPH7 contribution streak" />
 </a>
 </div>
 
